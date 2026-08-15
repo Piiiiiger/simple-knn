@@ -148,6 +148,12 @@ __device__ void updateKBest(const float3& ref, const float3& point, float* knn)
 
 __device__ void updateKBestDynamic(const float3& ref, const float3& point, int64_t point_idx, float* knn, int64_t* knn_indices, int K)
 {
+	for (int j = 0; j < K; j++)
+	{
+		if (knn_indices[j] == point_idx)
+			return;
+	}
+
 	float3 d = { point.x - ref.x, point.y - ref.y, point.z - ref.z };
 	float dist = d.x * d.x + d.y * d.y + d.z * d.z;
 	if (dist >= knn[K - 1])
